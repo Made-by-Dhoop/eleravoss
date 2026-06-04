@@ -1,987 +1,779 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="description" content="Theory — A curated second-hand store shaped by vintage culture, timeless design, and everyday individuality. London inspired. Vintage driven." />
-<meta name="theme-color" content="#f0ede8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Theory — 2024 Collection</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Non-blocking font load -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&family=DM+Sans:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&family=DM+Sans:wght@200;300;400&display=swap" /></noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elara Voss — Photographer</title>
+<meta name="description" content="Elara Voss is a fine-art and editorial photographer based in London, working across landscape, portraiture and documentary.">
+<meta name="theme-color" content="#657CC8">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; height: 100%; overflow: hidden; background: #f0ede8; font-family: 'DM Sans', sans-serif; cursor: none; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
 
-#cur { width: 8px; height: 8px; background: #ffffff; border-radius: 50%; position: fixed; pointer-events: none; transform: translate(-50%,-50%); z-index: 9999; mix-blend-mode: exclusion; transition: width .22s cubic-bezier(.16,1,.3,1), height .22s cubic-bezier(.16,1,.3,1); }
-#cur.big { width: 52px; height: 52px; }
-
-/* ── HEADER ── */
-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 22px 40px;
-}
-.h-logo { font-size: 12px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: #0e0e0e; transition: color .3s; text-decoration: none; cursor: none; }
-.hero-logo-img { width: 100%; height: auto; display: block; padding: 0; }
-.hero-logo-svg { width: 100%; height: auto; display: block; }
-
-/* menu button — always visible, switches label */
-.h-menu-btn {
-  font-size: 12px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
-  color: #0e0e0e; cursor: none; user-select: none; transition: color .3s;
-  position: relative; z-index: 850; /* above nav overlay */
-}
-body.menu-open .h-logo { color: #f0ede8; }
-body.menu-open .h-menu-btn { color: #f0ede8; }
-
-/* ── NAV OVERLAY ── */
-.nav-overlay {
-  position: fixed; inset: 0; background: #0e0e0e; z-index: 800;
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
-  padding: 0 40px; pointer-events: none;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path .7s cubic-bezier(.76,0,.24,1);
-}
-.nav-overlay.open { pointer-events: all; clip-path: inset(0 0 0% 0); }
-.nav-overlay nav { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.nav-overlay nav a {
-  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
-  font-size: clamp(52px, 8vw, 110px); line-height: 1;
-  color: #f0ede8; text-decoration: none; text-transform: uppercase;
-  opacity: 0; transform: translateX(40px);
-  transition: opacity .4s, transform .4s, color .2s;
-}
-.nav-overlay.open nav a { opacity: 1; transform: translateX(0); }
-.nav-overlay.open nav a:nth-child(1) { transition-delay: .2s; }
-.nav-overlay.open nav a:nth-child(2) { transition-delay: .28s; }
-.nav-overlay.open nav a:nth-child(3) { transition-delay: .36s; }
-.nav-overlay nav a:hover { color: #999; }
-
-.nav-overlay.open 
-.nav-footer {
-  position: absolute; bottom: 28px; left: 40px; right: 40px;
-  display: flex; justify-content: space-between;
-  opacity: 0; transition: opacity .4s .4s;
-}
-.nav-overlay.open .nav-footer { opacity: 1; }
-.nav-footer span { font-size: 11px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: #ffffff; }
-.nav-socials { display: flex; flex-direction: column; gap: 6px; }
-.nav-social-link { font-size: 12px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: #ffffff; text-decoration: none; transition: color .2s; cursor: none; display: block; padding: 10px 0; }
-.nav-social-link:hover { color: #f0ede8; }
-
-/* ── HERO z:1 ── */
-.hero-wrap { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
-.hero-word { font-family: 'Barlow Condensed', Arial Narrow, sans-serif; font-weight: 900; line-height: .88; letter-spacing: -.01em; color: #0e0e0e; white-space: nowrap; display: block; width: 100%; padding: 0; visibility: hidden; overflow: hidden; }
-.hero-inner { display: inline-block; transform: translateY(105%); }
-.hero-inner.animate { animation: up 1s cubic-bezier(.16,1,.3,1) forwards; }
-@keyframes up { to { transform: translateY(0); } }
-.foot { display: flex; align-items: center; padding: 8px 40px 18px; background: transparent; }
-.foot-l { font-size: 11px; font-weight: 300; letter-spacing: .15em; color: #999; }
-.foot-rule { flex: 1; height: 1px; background: #d0ccc5; margin: 0 28px; }
-.foot-r { font-size: 11px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: #999; }
-
-/* ── STRIP z:600 ── */
-.strip-ui { position: fixed; top: 62px; left: 0; right: 0; z-index: 600; background: #f0ede8; }
-.strip-labels { display: flex; justify-content: space-between; padding: 10px 40px 6px; font-size: 11px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: #999; }
-.strip-labels span:last-child { color: #0e0e0e; opacity: .7; }
-
-.strip { display: flex; width: 100%; height: 130px; gap: 0; overflow: visible; position: relative; }
-.item { flex: 1; height: 130px; overflow: hidden; position: relative; cursor: none; transition: height .5s cubic-bezier(.16,1,.3,1), flex .5s cubic-bezier(.16,1,.3,1); z-index: 1; will-change: flex, height; box-shadow: inset -1px 0 0 rgba(240,237,232,0.3); }
-.item.hovered { height: calc(100vh - 97px); flex: 10; z-index: 10; overflow: hidden; }
-.strip.active .item:not(.hovered) { flex: 1; height: 130px; }
-
-.item img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: center 20%; transform: scale(1.04); filter: grayscale(.15) brightness(.95); transition: transform .55s cubic-bezier(.16,1,.3,1), filter .4s; will-change: transform, filter; }
-.item.hovered img { transform: scale(1); filter: grayscale(0) brightness(1); }
-
-.item-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.1) 40%, transparent 65%); opacity: 0; transition: opacity .3s; z-index: 1; }
-.item.hovered .item-shade { opacity: 1; }
-
-.item-n { position: absolute; top: 10px; left: 12px; font-size: 10px; font-weight: 300; letter-spacing: .08em; color: rgba(255,255,255,.6); z-index: 3; }
-.item-desc { position: absolute; bottom: 32px; left: 24px; right: 24px; z-index: 4; opacity: 0; transform: translateY(8px); transition: opacity .35s .15s, transform .35s .15s; pointer-events: none; }
-.item-buy { pointer-events: all; cursor: none; }
-.item.hovered .item-desc { opacity: 1; transform: translateY(0); }
-.item-desc-label { font-size: 10px; font-weight: 300; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 8px; display: block; }
-.item-desc-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 32px; line-height: 1; text-transform: uppercase; color: #fff; margin-bottom: 8px; }
-.item-desc-body { font-size: 13px; font-weight: 300; letter-spacing: .06em; color: rgba(255,255,255,.7); line-height: 1.5; max-width: 280px; }
-.item-tag { position: absolute; top: 12px; right: 12px; background: rgba(240,237,232,.92); color: #0e0e0e; font-size: 7px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; opacity: 0; transform: translateY(-6px); transition: opacity .25s .08s, transform .25s .08s; z-index: 5; }
-.item.hovered .item-tag { opacity: 1; transform: translateY(0); }
-
-.prog-wrap { display: none; }
-.prog { height: 1px; background: #0e0e0e; width: 0; position: absolute; left: 0; }
-
-/* ── ABOUT PANEL z:200 ── */
-/* sits above hero, below strip. slides up on scroll/swipe */
-.about-panel {
-  position: fixed;
-  top: 40%; left: 0; right: 0; bottom: 0;
-  z-index: 200;
-  background: #0e0e0e;
-  padding: 48px 40px 40px;
-  transform: translateY(100%);
-  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
-  will-change: transform;
-}
-.about-panel.visible { transform: translateY(0); }
-
-.about-panel-header {
-  font-size: 11px; font-weight: 300; letter-spacing: .25em; text-transform: uppercase;
-  color: rgba(240,237,232,.35); margin-bottom: 28px;
-}
-.about-panel-body {
-  font-family: 'DM Sans', sans-serif; font-weight: 300;
-  font-size: clamp(14px, 1.4vw, 22px);
-  line-height: 1.75;
-  letter-spacing: .01em;
-  color: rgba(240,237,232,.75);
-  max-width: 100%;
-}
-.about-panel-sub {
-  margin-top: 28px;
-  font-size: 11px; font-weight: 300; letter-spacing: .08em; line-height: 1.7;
-  color: rgba(240,237,232,.5);
-  max-width: 480px;
-}
-/* close handle at top of panel */
-.about-close {
-  position: absolute; top: 18px; right: 40px;
-  font-size: 9px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
-  color: rgba(240,237,232,.4); cursor: none;
-  transition: color .2s;
-}
-.about-close:hover { color: #f0ede8; }
-
-/* scroll hint — small arrow at bottom of hero */
-.scroll-hint {
-  position: fixed;
-  left: 28px;
-  bottom: 50%;
-  transform: translateY(50%);
-  z-index: 150;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  opacity: 1; transition: opacity .4s;
-  pointer-events: none;
-}
-.scroll-hint.hidden { opacity: 0; }
-.scroll-hint-label {
-  font-size: 10px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: #999;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-.scroll-hint-arrow {
-  width: 1px; height: 40px; background: #d0ccc5;
-  position: relative; overflow: hidden;
-}
-.scroll-hint-arrow::after {
-  content: ''; position: absolute; top: -100%; left: 0;
-  width: 1px; height: 100%; background: #888;
-  animation: drip 1.6s ease-in-out infinite;
-}
-@keyframes drip { 0%{top:-100%} 100%{top:200%} }
-
-/* ── MOBILE ── */
-.mobile-layout { display: none; }
-header { mix-blend-mode: normal; }
-@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
-  html, body { cursor: auto; overflow: hidden; }
-  #cur { display: none; }
-  .strip-ui, .hero-wrap, .scroll-hint { display: none; }
-  .about-panel { padding: 40px 20px 32px; }
-  .about-close { right: 20px; }
-  .mobile-layout { display: flex; flex-direction: column; height: 100vh; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; z-index: 1; }
-  .mobile-strip-labels { display: flex; justify-content: space-between; padding: 80px 20px 10px; font-size: 11px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: #999; }
-  .mobile-strip-labels span:last-child { color: #0e0e0e; }
-  .mobile-items { display: flex; flex-direction: column; gap: 2px; }
-  .mobile-item { 
-  width: 100%; height: 60vw; overflow: hidden; position: relative; cursor: pointer;
-  transition: height 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
-}
-.mobile-item.active { height: calc(100vh - 62px); }
-.mobile-item-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 50%, transparent 100%);
-  opacity: 0;
-  transition: opacity .35s;
-  z-index: 1;
-}
-.mobile-item.active .mobile-item-overlay { opacity: 1; }
-.mobile-item-info {
-  position: absolute;
-  bottom: 14px; left: 14px; right: 14px;
-  z-index: 2;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity .3s .05s, transform .3s .05s;
-  pointer-events: none;
-}
-.mobile-item.active .mobile-item-info { pointer-events: all; }
-.mobile-item.active .mobile-item-info { opacity: 1; transform: translateY(0); }
-.mobile-item-info-label {
-  font-size: 9px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase;
-  color: rgba(255,255,255,.55); margin-bottom: 3px;
-}
-.mobile-item-info-title {
-  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
-  font-size: 22px; line-height: 1; text-transform: uppercase; color: #fff;
-  margin-bottom: 4px;
-}
-.mobile-item-info-body {
-  font-size: 11px; font-weight: 300; letter-spacing: .04em; line-height: 1.4;
-  color: rgba(255,255,255,.7);
-}
-  .mobile-item img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: center 20%; }
-  .mobile-item-n { position: absolute; bottom: 8px; left: 10px; font-size: 8px; font-weight: 300; letter-spacing: .08em; color: rgba(255,255,255,.8); }
-  .mobile-hero { padding: 16px 0 8px; background: #f0ede8; }
-  .mobile-hero-word { 
-  font-family: "Barlow Condensed", Arial Narrow, sans-serif; 
-  font-weight: 900; 
-  font-size: 22vw;
-  line-height: 1; 
-  letter-spacing: -.01em; 
-  color: #0e0e0e; 
-  display: block; 
-  padding: 0 0 4px 0;
-  width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
+:root {
+  --bg:      #0a0a0a;
+  --surface: #0f0f0f;
+  --border:  #1c1c1c;
+  --mid:     #777777;
+  --pale:    #aaaaaa;
+  --white:   #f2f0ec;
+  --accent:  #657CC8;
+  --edge:    clamp(2rem, 6vw, 7rem);
+  --gap:     clamp(6rem, 12vw, 12rem);
 }
 
-  .mobile-about {
-    background: #0e0e0e;
-    padding: 36px 20px 40px;
-  }
-  .mobile-contact {
-    background: #FF6868;
-    padding: 36px 20px 40px;
-  }
-  .mobile-section-label {
-    font-size: 9px; font-weight: 300; letter-spacing: .25em; text-transform: uppercase;
-    color: rgba(255,255,255,.45); margin-bottom: 20px;
-  }
-  .mobile-contact .mobile-section-label { color: rgba(0,0,0,.4); }
-  .mobile-section-body {
-    font-size: 13px; font-weight: 300; letter-spacing: .02em; line-height: 1.7;
-    color: rgba(255,255,255,.75);
-  }
-  .mobile-contact-title {
-    font-family: "Barlow Condensed", sans-serif; font-weight: 900;
-    font-size: 9vw; line-height: 1.05; letter-spacing: -.01em;
-    color: #000; margin-bottom: 24px;
-  }
-  .mobile-contact-socials { display: flex; gap: 20px; margin-top: 24px; }
-  .mobile-contact-social { font-size: 10px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: rgba(0,0,0,.6); text-decoration: none; padding: 8px 0; }
-  .mobile-contact-copy { font-size: 9px; font-weight: 300; letter-spacing: .1em; color: rgba(0,0,0,.35); margin-top: 16px; padding-bottom: 40px; }
-  .mobile-contact-detail {
-    display: block; font-size: 12px; font-weight: 300;
-    letter-spacing: .08em; color: rgba(0,0,0,.7);
-    text-decoration: none; margin-bottom: 6px;
-  }
-  .mobile-foot { 
-    display: flex; flex-direction: column; gap: 20px;
-    padding: 28px 20px 80px; background: #f0ede8; flex-shrink: 0;
-    border-top: 1px solid #d0ccc5;
-  }
-  .mobile-foot-top { display: flex; justify-content: space-between; align-items: center; }
-  .mobile-foot-socials { display: flex; gap: 20px; }
-  .mobile-social { font-size: 11px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: #999; text-decoration: none; padding: 8px 0; }
-  .mobile-foot-l { font-size: 10px; font-weight: 300; letter-spacing: .1em; color: #999; }
-  .mobile-foot-rule { flex: 1; height: 1px; background: #d0ccc5; margin: 0 16px; }
-  .mobile-foot-r { font-size: 10px; font-weight: 300; letter-spacing: .15em; text-transform: uppercase; color: #999; }
+body {
+  background:var(--bg); color:var(--white);
+  font-family:'Barlow', -apple-system, sans-serif;
+  font-weight:300; font-size:clamp(0.9rem,1.1vw,1rem);
+  line-height:1.75; overflow-x:hidden;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='none' stroke='%23f2f0ec' stroke-width='1.5'/%3E%3C/svg%3E") 10 10, auto;
+  animation:fadeIn .5s ease both;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
 
-  .contact-panel { z-index: 500 !important; }
-  .logo-img { filter: invert(1); }
+/* ── LINKS ── */
+a { color:inherit; text-decoration:none; position:relative; }
+a::after { content:''; position:absolute; bottom:-2px; left:0; width:100%; height:1px; background:currentColor; opacity:0; transition:opacity .2s; }
+a:hover::after, a:focus-visible::after { opacity:1; }
+a.nav-logo::after, nav ul a::after, .nav-cta::after,
+.mobile-cta-link::after, .mobile-nav-links a::after,
+.footer-social a::after, .footer-dhoop::after,
+.par-cell-click::after, .btn-primary::after, .btn-submit::after { display:none; }
 
-  .contact-panel-title {
-    font-size: clamp(32px, 11vw, 68px) !important;
-    line-height: 1.0;
-  }
-  .contact-panel { padding: 48px 20px 40px; }
-  .contact-close { right: 20px; }
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:2rem var(--edge);
+  background:transparent; border-bottom:1px solid transparent;
+  transition:background .35s, border-color .35s;
+}
+nav.scrolled {
+  background:rgba(10,10,10,.95);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-bottom-color:var(--border);
+}
+.nav-logo { text-decoration:none; display:inline-flex; flex-direction:column; line-height:1; gap:.3rem; }
+.nav-logo-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:400; letter-spacing:.04em; color:#1a1916; transition:color .2s; }
+.nav-logo-sub  { font-family:'Barlow',sans-serif; font-size:.58rem; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:rgba(26,25,22,.65); transition:color .2s; display:block; width:100%; text-align:justify; text-align-last:justify; }
 
-  .about-panel { z-index: 490 !important; }
-  .nav-overlay { z-index: 600 !important; }
-  header { z-index: 700 !important; }
+nav ul { list-style:none; display:flex; gap:2.5rem; align-items:center; }
+nav ul a {
+  font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:400;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(26,25,22,.7); text-decoration:none; transition:color .2s;
+}
+nav ul a:hover { color:#1a1916; }
+nav ul a::after { display:none; }
 
-  .nav-footer {
-    left: 20px; right: 20px; bottom: 20px;
-    flex-direction: column;
-    gap: 16px;
-    align-items: flex-end;
-  }
-  .nav-socials { flex-direction: row; gap: 20px; }
-  .nav-social-link { padding: 4px 0; min-height: 44px; display: flex; align-items: center; }
-  header {
-    padding: 18px 20px;
-    background: transparent;
-  }
-  header, header .h-logo, header .h-menu-btn {
-    mix-blend-mode: difference;
-    color: #ffffff !important;
-  }
+/* nav CTA */
+.nav-cta {
+  font-family:'Barlow',sans-serif; font-size:.68rem; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:#1a1916;
+  text-decoration:none; padding:.45rem 0;
+  border-bottom:1px solid rgba(26,25,22,.5);
+  transition:color .2s, border-color .2s;
+}
+.nav-cta:hover { border-color:#1a1916; }
+
+/* once scrolled past accent — nav switches to light */
+nav.scrolled .nav-logo-name { color:var(--white); }
+nav.scrolled .nav-logo-sub  { color:rgba(242,240,236,.5); }
+nav.scrolled ul a            { color:rgba(242,240,236,.6); }
+nav.scrolled ul a:hover      { color:var(--white); }
+nav.scrolled .nav-cta        { color:var(--white); border-color:rgba(242,240,236,.4); }
+nav.scrolled .nav-cta:hover  { border-color:var(--white); }
+
+nav.overlay-open .hamburger span { background:var(--white)!important; }
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:inherit; background:none; border:none; padding:4px; z-index:200; }
+.hamburger span { display:block; width:22px; height:1px; background:#1a1916; transition:transform .3s,opacity .3s,background .3s; }
+nav.scrolled .hamburger span { background:var(--white); }
+.hamburger.open span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+
+.mobile-overlay {
+  position:fixed; inset:0; background:var(--bg); z-index:90;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:var(--edge); padding-top:6rem;
+  opacity:0; pointer-events:none; transition:opacity .35s;
+}
+.mobile-overlay.open { opacity:1; pointer-events:all; }
+.mobile-nav-links { list-style:none; }
+.mobile-nav-links li { border-bottom:1px solid var(--border); }
+.mobile-nav-links li:first-child { border-top:1px solid var(--border); }
+.mobile-nav-links a { display:block; text-decoration:none; font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,8vw,4.5rem); font-weight:300; font-style:italic; color:var(--white); padding:.6rem 0; transition:color .2s; }
+.mobile-nav-links a:hover { color:var(--accent); }
+.mobile-cta-link { margin-top:2.5rem; display:inline-block; text-decoration:none; font-size:.72rem; font-weight:400; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid rgba(101,124,200,.4); padding-bottom:2px; }
+
+/* ── HERO ── */
+#hero {
+  padding-top:14rem; padding-bottom:var(--gap);
+  padding-left:var(--edge); padding-right:var(--edge);
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(3rem,6vw,8rem); align-items:end;
+  min-height:92vh; background:var(--accent); transition:none;
+}
+.hero-left { display:flex; flex-direction:column; justify-content:flex-end; }
+.hero-tag {
+  font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:400;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(26,25,22,.7); margin-bottom:2.5rem;
+  display:flex; align-items:center; gap:.8rem;
+  transition:color .6s ease;
+}
+.hero-tag::before { content:''; width:28px; height:1px; background:rgba(26,25,22,.4); flex-shrink:0; }
+
+h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(5rem,10vw,12rem); font-weight:300;
+  line-height:.9; letter-spacing:-.01em; color:#1a1916;
+  transition:color .6s ease;
+}
+h1 em { font-style:italic; color:rgba(26,25,22,.3); transition:color .6s ease; }
+
+.hero-right { display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:.5rem; }
+.hero-intro {
+  font-family:'Barlow',sans-serif; font-size:clamp(.95rem,1.1vw,1rem);
+  font-weight:400; color:rgba(26,25,22,.8); line-height:1.9;
+  max-width:42ch; margin-bottom:3.5rem;
+  transition:color .6s ease;
+}
+.hero-cta-row { display:flex; align-items:center; gap:2.5rem; flex-wrap:wrap; }
+
+.btn-outline {
+  display:inline-block; text-decoration:none;
+  font-family:'Barlow',sans-serif; font-size:.68rem; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase;
+  padding:.8rem 2.2rem; color:#1a1916;
+  border:1px solid rgba(26,25,22,.4);
+  transition:background .2s, border-color .2s, color .6s;
+}
+.btn-outline:hover { background:rgba(26,25,22,.08); border-color:#1a1916; }
+.btn-outline::after { display:none !important; }
+
+/* Stats — inside hero, on accent, colour managed by fade JS */
+.hero-stats {
+  display:flex; gap:0; grid-column:1/-1;
+  margin-top:var(--gap); padding-top:2.5rem;
+  border-top:1px solid rgba(26,25,22,.15);
+}
+.hero-stat { flex:1; padding-right:2rem; border-right:1px solid rgba(26,25,22,.15); margin-right:2rem; }
+.hero-stat:last-child { border-right:none; margin-right:0; padding-right:0; }
+.hero-stat-num { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3.2rem); font-weight:400; color:#1a1916; line-height:1; display:block; margin-bottom:.3rem; transition:color .6s ease; }
+.hero-stat-label { font-family:'Barlow',sans-serif; font-size:.65rem; font-weight:500; color:rgba(26,25,22,.6); letter-spacing:.08em; text-transform:uppercase; transition:color .6s ease; }
+
+/* ── GALLERY ── */
+#gallery {
+  padding:var(--gap) var(--edge) calc(var(--gap)*1.8);
+  background:var(--accent); transition:none;
+  scroll-margin-top:5rem;
 }
 
-/* ── CONTACT PANEL z:190 (below about, slides up from about) ── */
-.contact-panel {
-  position: fixed;
-  top: 40%; left: 0; right: 0; bottom: 0;
-  z-index: 210;
-  background: #FF6868;
-  padding: 48px 40px 40px;
-  transform: translateY(100%);
-  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
-  will-change: transform;
-  overflow-y: auto;
+.section-eyebrow {
+  font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:400;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(26,25,22,.7); display:flex; align-items:center;
+  gap:.7rem; margin-bottom:2rem; --eye-line:rgba(26,25,22,.5);
 }
-.contact-panel.visible { transform: translateY(0); }
+.section-eyebrow::before { content:''; width:24px; height:1px; background:var(--eye-line); flex-shrink:0; }
 
-.contact-panel-header {
-  font-size: 11px; font-weight: 300; letter-spacing: .25em; text-transform: uppercase;
-  color: rgba(0,0,0,.5); margin-bottom: 28px;
+.gallery-header { margin-bottom:clamp(5rem,9vw,9rem); }
+.gallery-title-row {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:4rem; flex-wrap:wrap; margin-bottom:2rem;
 }
-.contact-panel-title {
-  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
-  font-size: clamp(32px, 5vw, 68px);
-  line-height: 1.0; letter-spacing: -.01em;
-  color: #000000; margin-bottom: 32px;
-  max-width: 700px;
-}
-.contact-close {
-  position: absolute; top: 18px; right: 40px;
-  font-size: 9px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
-  color: rgba(0,0,0,.5); cursor: none; transition: color .2s;
-}
-.contact-close:hover { color: #000000; }
 
-/* footer inside contact */
-.contact-footer {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  padding: 28px 40px;
-  border-top: 1px solid rgba(0,0,0,.15);
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 24px;
-  align-items: start;
+h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,6vw,7rem); font-weight:300;
+  line-height:.9; letter-spacing:-.01em; color:#1a1916;
 }
-.contact-footer-col { display: flex; flex-direction: column; gap: 10px; }
-.contact-footer-col-title { font-size: 10px; font-weight: 300; letter-spacing: .22em; text-transform: uppercase; color: rgba(0,0,0,.4); margin-bottom: 4px; }
-.contact-footer-link { font-size: 12px; font-weight: 300; letter-spacing: .15em; text-transform: uppercase; color: rgba(0,0,0,.6); text-decoration: none; cursor: none; transition: color .2s; }
-.contact-footer-link:hover { color: #000000; }
-.contact-footer-copy { font-size: 8px; font-weight: 300; letter-spacing: .15em; color: rgba(0,0,0,.35); }
+h2 em { font-style:italic; color:rgba(26,25,22,.3); }
 
-.about-scroll-hint {
-  position: absolute;
-  right: 40px;
-  bottom: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  transition: opacity .5s .4s;
-  pointer-events: none;
+.gallery-intro {
+  font-family:'Barlow',sans-serif; font-size:.88rem; font-weight:400;
+  color:rgba(26,25,22,.65); line-height:1.9; max-width:50ch; align-self:flex-end;
 }
-.about-panel.visible .about-scroll-hint { opacity: 1; }
-.about-scroll-label {
-  font-size: 8px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase;
-  color: rgba(240,237,232,.35);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-.about-scroll-arrow {
-  width: 1px; height: 36px; background: rgba(240,237,232,.15);
-  position: relative; overflow: hidden;
-}
-.about-scroll-arrow::after {
-  content: ''; position: absolute; top: -100%; left: 0;
-  width: 1px; height: 100%; background: rgba(240,237,232,.4);
-  animation: drip2 1.6s ease-in-out infinite;
-}
-@keyframes drip2 { 0%{top:-100%} 100%{top:200%} }
 
-.item-buy {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 9px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
-  color: #0e0e0e;
-  background: #f0ede8;
-  padding: 6px 14px;
-  text-decoration: none;
-  cursor: none;
-  transition: background .2s, color .2s;
-  z-index: 5;
-  position: relative;
-}
-.item-buy:hover { background: #0e0e0e; color: #f0ede8; }
+.parallax-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(2rem,4vw,4rem); align-items:start; }
+.par-col { display:flex; flex-direction:column; gap:clamp(3rem,5vw,5rem); }
+.par-col:nth-child(2) { margin-top:80px; }
+.par-col:nth-child(3) { margin-top:160px; }
+.par-item { display:flex; flex-direction:column; gap:1.2rem; }
+.par-cell { position:relative; overflow:hidden; background:var(--surface); cursor:inherit; opacity:0; transform:translateY(18px); transition:opacity 1s ease,transform 1s ease; }
+.par-cell.visible { opacity:1; transform:none; }
+.par-cell-bg { position:absolute; top:-25%; left:0; right:0; bottom:-25%; background-size:cover; background-position:center 50%; transition:transform .7s cubic-bezier(.25,.46,.45,.94); }
+.par-cell:hover .par-cell-bg { transform:scale(1.04); }
+.par-cell--tall    { aspect-ratio:3/4; }
+.par-cell--wide    { aspect-ratio:4/3; }
+.par-cell--portrait { aspect-ratio:2/3; }
+.par-caption { position:absolute; inset:0; z-index:2; background:rgba(0,0,0,.22); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .35s; }
+.par-cell:hover .par-caption { opacity:1; }
+.par-caption-inner { font-family:'Barlow',sans-serif; font-size:.6rem; font-weight:300; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.85); border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:2px; }
+.par-cell-click { position:absolute; inset:0; z-index:3; }
+.par-meta { display:flex; align-items:baseline; justify-content:space-between; padding-top:1rem; border-top:1px solid rgba(26,25,22,.15); }
+.par-meta-left { display:flex; flex-direction:column; gap:.3rem; }
+.par-meta-title { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:300; font-style:italic; color:#1a1916; line-height:1; }
+.par-meta-loc { font-family:'Barlow',sans-serif; font-size:.58rem; font-weight:300; letter-spacing:.1em; text-transform:uppercase; color:rgba(26,25,22,.45); }
+.par-meta-num { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:rgba(26,25,22,.1); line-height:1; flex-shrink:0; }
 
-/* mobile buy now */
-.mobile-item-buy {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 9px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase;
-  color: #0e0e0e; background: #f0ede8;
-  padding: 5px 12px; text-decoration: none;
-  border: none;
-  pointer-events: all;
+/* ── LIGHTBOX ── */
+#lightbox { position:fixed; inset:0; z-index:1000; background:rgba(10,10,10,.97); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .35s; }
+#lightbox.open { opacity:1; pointer-events:all; }
+#lightbox img { max-width:90vw; max-height:82vh; object-fit:contain; display:block; opacity:0; transform:scale(.98); transition:opacity .4s,transform .4s; }
+#lightbox.open img { opacity:1; transform:scale(1); }
+.lb-meta { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; white-space:nowrap; }
+.lb-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:300; font-style:italic; color:var(--white); display:block; margin-bottom:.3rem; }
+.lb-loc   { font-family:'Barlow',sans-serif; font-size:.6rem; font-weight:300; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); }
+.lb-close,.lb-prev,.lb-next { position:absolute; width:40px; height:40px; background:none; border:1px solid rgba(255,255,255,.15); color:var(--white); font-size:1rem; cursor:inherit; display:flex; align-items:center; justify-content:center; transition:border-color .2s; }
+.lb-close { top:1.8rem; right:1.8rem; }
+.lb-prev  { top:50%; left:1.8rem;  transform:translateY(-50%); }
+.lb-next  { top:50%; right:1.8rem; transform:translateY(-50%); }
+.lb-close:hover,.lb-prev:hover,.lb-next:hover { border-color:rgba(255,255,255,.5); }
+.lb-counter { position:absolute; top:2rem; left:50%; transform:translateX(-50%); font-family:'Barlow',sans-serif; font-size:.58rem; font-weight:300; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); }
+.lb-spinner { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.lb-spinner::after { content:''; width:24px; height:24px; border:1px solid rgba(101,124,200,.25); border-top-color:var(--accent); border-radius:50%; animation:spin .7s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.lb-spinner.hidden { display:none; }
+
+/* ── ABOUT ── */
+#about {
+  padding:var(--gap) var(--edge);
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(4rem,8vw,10rem); align-items:center;
+  background:var(--surface);
+}
+.about-image { position:relative; overflow:hidden; aspect-ratio:3/4; }
+.about-image img { width:100%; height:100%; object-fit:cover; display:block; }
+.about-image::after { content:''; position:absolute; inset:0; border:1px solid rgba(101,124,200,.15); pointer-events:none; }
+.about-content { display:flex; flex-direction:column; gap:2.5rem; }
+.about-quote {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.4rem,2.2vw,2rem); font-weight:300; font-style:italic;
+  color:var(--white); line-height:1.45;
+  padding-left:2rem; border-left:1px solid var(--accent);
+}
+.about-body { font-family:'Barlow',sans-serif; font-size:.88rem; font-weight:300; color:var(--mid); line-height:1.9; }
+.about-link {
+  font-family:'Barlow',sans-serif; font-size:.68rem; font-weight:400;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--pale);
+  border-bottom:1px solid rgba(242,240,236,.2); padding-bottom:2px;
+  display:inline-block; transition:color .2s, border-color .2s;
+}
+.about-link:hover { color:var(--white); border-color:rgba(242,240,236,.6); }
+.about-link::after { display:none; }
+
+/* ── CONTACT + FOOTER merged ── */
+#contact-footer {
+  background:var(--accent);
+  padding:var(--gap) var(--edge) 2rem;
+  display:flex; flex-direction:column;
+  scroll-margin-top:5rem;
+}
+.cf-top {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(4rem,8vw,10rem);
+  padding-bottom:var(--gap);
+}
+.cf-left {}
+.cf-heading {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,6vw,7rem); font-weight:300;
+  line-height:.9; letter-spacing:-.01em; color:#1a1916;
+  margin-bottom:2.5rem;
+}
+.cf-heading em { font-style:italic; color:rgba(26,25,22,.35); }
+.cf-body { font-family:'Barlow',sans-serif; font-size:.9rem; font-weight:400; color:rgba(26,25,22,.7); line-height:1.9; max-width:38ch; margin-bottom:3rem; }
+.cf-details { display:flex; flex-direction:column; gap:1.5rem; }
+.cf-detail-label { font-family:'Barlow',sans-serif; font-size:.62rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(26,25,22,.5); display:block; margin-bottom:.25rem; }
+.cf-detail-value { font-family:'Barlow',sans-serif; font-size:.9rem; font-weight:400; color:#1a1916; }
+
+/* Form on accent bg */
+.cf-right form { display:flex; flex-direction:column; gap:2rem; }
+.cf-right .field { display:flex; flex-direction:column; gap:.6rem; }
+.cf-right label { font-family:'Barlow',sans-serif; font-size:.65rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#1a1916; }
+.cf-right input,
+.cf-right textarea,
+.cf-right select {
+  font-family:'Barlow',sans-serif; font-size:.95rem; font-weight:400;
+  color:#1a1916; background:transparent;
+  border:none; border-bottom:1px solid rgba(26,25,22,.45);
+  padding:.8rem 0; outline:none; appearance:none; width:100%;
+  transition:border-color .2s;
+}
+.cf-right input:focus,
+.cf-right textarea:focus,
+.cf-right select:focus { border-bottom-color:#1a1916; }
+.cf-right input::placeholder,
+.cf-right textarea::placeholder { color:rgba(26,25,22,.45); font-weight:300; }
+.cf-right textarea { resize:none; min-height:120px; }
+.cf-right select { cursor:inherit; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231a1916' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 0 center; }
+.cf-right select option { background:var(--bg); color:var(--white); }
+.btn-submit {
+  font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:#1a1916; background:transparent;
+  border:2px solid rgba(26,25,22,.6); padding:1rem 2.5rem;
+  cursor:inherit; align-self:flex-start;
+  transition:background .2s,border-color .2s; margin-top:1rem;
+}
+.btn-submit:hover { background:rgba(26,25,22,.1); border-color:#1a1916; }
+.btn-submit:disabled { opacity:.4; cursor:not-allowed; }
+.form-success { display:none; padding:3rem 0; }
+.form-success.show { display:block; }
+.form-success h3 { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; font-style:italic; color:#1a1916; margin-bottom:1rem; line-height:1; }
+.form-success p { font-family:'Barlow',sans-serif; font-size:.88rem; color:rgba(26,25,22,.65); line-height:1.8; }
+
+/* Footer part inside the same section */
+.cf-footer-row {
+  display:grid; grid-template-columns:1.4fr 1fr 1fr;
+  gap:4rem; padding-top:clamp(4rem,7vw,7rem);
+  border-top:1px solid rgba(26,25,22,.12);
+  margin-bottom:clamp(3rem,5vw,5rem);
+}
+.footer-name { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:400; font-style:italic; color:#1a1916; display:block; margin-bottom:1rem; line-height:1; }
+.footer-tagline { font-family:'Barlow',sans-serif; font-size:.85rem; font-weight:400; color:rgba(26,25,22,.65); line-height:1.8; max-width:28ch; margin-bottom:2rem; }
+.footer-social { display:flex; gap:2rem; }
+.footer-social a { font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#1a1916; text-decoration:none; border-bottom:1px solid rgba(26,25,22,.3); padding-bottom:2px; transition:border-color .2s; }
+.footer-social a:hover { border-color:#1a1916; }
+.footer-col-label { font-family:'Barlow',sans-serif; font-size:.68rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:rgba(26,25,22,.45); display:block; margin-bottom:1.5rem; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.9rem; }
+.footer-col ul a { font-family:'Barlow',sans-serif; font-size:.88rem; font-weight:400; color:#1a1916; text-decoration:none; border-bottom:1px solid transparent; padding-bottom:1px; transition:border-color .2s; }
+.footer-col ul a:hover { border-color:rgba(26,25,22,.5); }
+.cf-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.cf-bottom p { font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:400; color:rgba(26,25,22,.45); }
+.footer-dhoop { font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:400; color:rgba(26,25,22,.45); text-decoration:none; border-bottom:1px solid rgba(26,25,22,.2); padding-bottom:1px; transition:color .2s,border-color .2s; }
+.footer-dhoop:hover { color:#1a1916; border-color:#1a1916; }
+/* ── ANIMATIONS ── */
+.fade-up  { opacity:0; transform:translateY(24px); transition:opacity .9s ease,transform .9s ease; }
+.fade-up.visible  { opacity:1; transform:none; }
+.fade-in  { opacity:0; transition:opacity 1.2s ease; }
+.fade-in.visible  { opacity:1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px) {
+  nav ul,.nav-cta { display:none; }
+  .hamburger { display:flex; }
+  #hero { grid-template-columns:1fr; min-height:auto; padding-top:8rem; }
+  .hero-stats { grid-column:1; flex-wrap:wrap; gap:1.5rem; }
+  .hero-stat { border-right:none; margin-right:0; padding-right:0; min-width:120px; }
+  .gallery-title-row { flex-direction:column; gap:2rem; }
+  .parallax-grid { grid-template-columns:1fr 1fr; }
+  .par-col:nth-child(2),.par-col:nth-child(3) { margin-top:0; }
+  #about { grid-template-columns:1fr; }
+  .cf-top { grid-template-columns:1fr; }
+  .cf-footer-row { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:560px) {
+  .parallax-grid { grid-template-columns:1fr; }
+  .cf-footer-row { grid-template-columns:1fr; }
+  .cf-bottom { flex-direction:column; align-items:flex-start; }
 }
 </style>
 </head>
 <body>
 
-<div id="cur"></div>
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-name">Elara Voss</span>
+    <span class="nav-logo-sub">Photographer</span>
+  </a>
+  <ul>
+    <li><a href="#hero">Start</a></li>
+    <li><a href="#gallery">Work</a></li>
+    <li><a href="#contact-footer">Contact</a></li>
+  </ul>
+  <a href="#contact-footer" class="nav-cta">Book a Session</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
 
-<!-- hero -->
+<div class="mobile-overlay" id="mobileOverlay">
+  <ul class="mobile-nav-links">
+    <li><a href="#hero">Start</a></li>
+    <li><a href="#gallery">Work</a></li>
+    <li><a href="#contact-footer">Contact</a></li>
+  </ul>
+  <a href="#contact-footer" class="mobile-cta-link">Book a Session →</a>
+</div>
+
 <main>
-<div class="hero-wrap">
-  <span class="hero-word" id="heroWord"><span class="hero-inner" id="heroInner">THEORY</span></span>
-  <div class="foot">
-    <span class="foot-l">hello@theory.co.uk</span>
-    <div class="foot-rule"></div>
-    <span class="foot-r">2024 Collection</span>
-  </div>
-</div>
 
-<!-- strip -->
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-up">
+    <div class="hero-tag">Fine Art &amp; Editorial Photography</div>
+    <h1>Light<br>finds<br><em>Form.</em></h1>
+  </div>
+  <div class="hero-right fade-up">
+    <p class="hero-intro">Twelve years. Six continents. Every frame made on location — chasing light across landscapes, faces and forgotten places. Images that hold their breath long after the moment has passed.</p>
+    <div class="hero-cta-row">
+      <a href="#gallery" class="btn-outline">View the Work</a>
+    </div>
+  </div>
+  <div class="hero-stats fade-in">
+    <div class="hero-stat"><span class="hero-stat-num">12+</span><span class="hero-stat-label">Years in practice</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">340+</span><span class="hero-stat-label">Commissions delivered</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">30+</span><span class="hero-stat-label">Countries shot in</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">Vogue</span><span class="hero-stat-label">Nat Geo &amp; Sunday Times</span></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header fade-up">
+    <div class="section-eyebrow">Selected Work</div>
+    <div class="gallery-title-row">
+      <h2>The work.<br><em>So far.</em></h2>
+      <p class="gallery-intro">Editorial commissions, personal projects and long-form documentary series — each image made on location, no studio, no constructed light.</p>
+    </div>
+  </div>
+
+  <div class="parallax-grid" id="parallaxGrid">
+    <div class="par-col">
+      <div class="par-item">
+        <div class="par-cell par-cell--tall" data-speed="0.25" data-index="0" data-title="Above the Clouds" data-loc="Swiss Alps, 2023" data-img="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=90&auto=format&fit=crop">
+          <div class="par-cell-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="par-caption"><div class="par-caption-inner">Open</div></div>
+          <div class="par-cell-click" aria-label="Open Above the Clouds"></div>
+        </div>
+        <div class="par-meta"><div class="par-meta-left"><span class="par-meta-title">Above the Clouds</span><span class="par-meta-loc">Swiss Alps — 2023</span></div><span class="par-meta-num">01</span></div>
+      </div>
+      <div class="par-item">
+        <div class="par-cell par-cell--wide" data-speed="0.2" data-index="1" data-title="First Light" data-loc="Dolomites, Italy, 2024" data-img="https://images.unsplash.com/photo-1682686581551-867e0b208bd1?w=1600&q=90&auto=format&fit=crop">
+          <div class="par-cell-bg" style="background-image:url('https://images.unsplash.com/photo-1682686581551-867e0b208bd1?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="par-caption"><div class="par-caption-inner">Open</div></div>
+          <div class="par-cell-click" aria-label="Open First Light"></div>
+        </div>
+        <div class="par-meta"><div class="par-meta-left"><span class="par-meta-title">First Light</span><span class="par-meta-loc">Dolomites, Italy — 2024</span></div><span class="par-meta-num">02</span></div>
+      </div>
+    </div>
+    <div class="par-col">
+      <div class="par-item">
+        <div class="par-cell par-cell--portrait" data-speed="0.45" data-index="2" data-title="Shroud" data-loc="Scottish Highlands, 2022" data-img="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=90&auto=format&fit=crop">
+          <div class="par-cell-bg" style="background-image:url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="par-caption"><div class="par-caption-inner">Open</div></div>
+          <div class="par-cell-click" aria-label="Open Shroud"></div>
+        </div>
+        <div class="par-meta"><div class="par-meta-left"><span class="par-meta-title">Shroud</span><span class="par-meta-loc">Scottish Highlands — 2022</span></div><span class="par-meta-num">03</span></div>
+      </div>
+      <div class="par-item">
+        <div class="par-cell par-cell--wide" data-speed="0.35" data-index="3" data-title="Canopy" data-loc="Black Forest, Germany, 2023" data-img="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=90&auto=format&fit=crop">
+          <div class="par-cell-bg" style="background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="par-caption"><div class="par-caption-inner">Open</div></div>
+          <div class="par-cell-click" aria-label="Open Canopy"></div>
+        </div>
+        <div class="par-meta"><div class="par-meta-left"><span class="par-meta-title">Canopy</span><span class="par-meta-loc">Black Forest, Germany — 2023</span></div><span class="par-meta-num">04</span></div>
+      </div>
+    </div>
+    <div class="par-col">
+      <div class="par-item">
+        <div class="par-cell par-cell--wide" data-speed="0.65" data-index="4" data-title="Through the Nave" data-loc="Redwood Forest, California, 2023" data-img="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=90&auto=format&fit=crop">
+          <div class="par-cell-bg" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="par-caption"><div class="par-caption-inner">Open</div></div>
+          <div class="par-cell-click" aria-label="Open Through the Nave"></div>
+        </div>
+        <div class="par-meta"><div class="par-meta-left"><span class="par-meta-title">Through the Nave</span><span class="par-meta-loc">Redwood Forest, California — 2023</span></div><span class="par-meta-num">05</span></div>
+      </div>
+      <div class="par-item">
+        <div class="par-cell par-cell--tall" data-speed="0.55" data-index="5" data-title="Open Sky" data-loc="Iceland, 2024" data-img="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=1600&q=90&auto=format&fit=crop">
+          <div class="par-cell-bg" style="background-image:url('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="par-caption"><div class="par-caption-inner">Open</div></div>
+          <div class="par-cell-click" aria-label="Open Open Sky"></div>
+        </div>
+        <div class="par-meta"><div class="par-meta-left"><span class="par-meta-title">Open Sky</span><span class="par-meta-loc">Iceland — 2024</span></div><span class="par-meta-num">06</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image fade-up">
+    <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=700&q=80&auto=format&fit=crop"
+         alt="Elara Voss on location, Norway" loading="lazy" width="700" height="933">
+  </div>
+  <div class="about-content fade-up">
+    <blockquote class="about-quote">
+      "I'm not interested in the moment — I'm interested in what the moment says about everything that came before it."
+    </blockquote>
+    <p class="about-body">
+      Elara Voss is a London-based fine-art and editorial photographer with over twelve years of work spanning six continents. She has shot for National Geographic, Vogue, The Sunday Times Magazine and galleries across Europe and North America.
+    </p>
+    <p class="about-body">
+      Her practice centres on landscape and environmental portraiture — finding the human in the inhuman, and the stillness inside the storm.
+    </p>
+    <a href="#contact-footer" class="about-link">Start a conversation →</a>
+  </div>
+</section>
+
+<!-- CONTACT + FOOTER -->
+<section id="contact-footer">
+  <div class="cf-top">
+    <div class="cf-left fade-up">
+      <h2 class="cf-heading">Let's make<br>something<br><em>together.</em></h2>
+      <p class="cf-body">Whether you have a brief, a feeling, or just a question — I'd like to hear it. I take on a small number of commissions each year.</p>
+      <div class="cf-details">
+        <div>
+          <span class="cf-detail-label">Email</span>
+          <span class="cf-detail-value">hello@elaravoss.com</span>
+        </div>
+        <div>
+          <span class="cf-detail-label">Based</span>
+          <span class="cf-detail-value">London, UK — available worldwide</span>
+        </div>
+        <div>
+          <span class="cf-detail-label">Response</span>
+          <span class="cf-detail-value">Within 48 hours</span>
+        </div>
+      </div>
+    </div>
+    <div class="cf-right fade-up">
+      <div id="formWrap">
+        <form id="contactForm" action="https://formspree.io/f/maqvpgka" method="POST" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@studio.com" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="type">Type of project</label>
+            <select id="type" name="project_type">
+              <option value="" disabled selected>Select one</option>
+              <option>Editorial commission</option>
+              <option>Fine art print</option>
+              <option>Commercial</option>
+              <option>Documentary</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Tell me about it</label>
+            <textarea id="message" name="message" placeholder="Describe the project, the feeling, the timeline — anything that helps." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Send message</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <h3>Message<br>received.</h3>
+          <p>Thank you for reaching out. I'll be in touch within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-footer-row">
+    <div>
+      <span class="footer-name">Elara Voss</span>
+      <p class="footer-tagline">Fine-art and editorial photographer. London-based, available worldwide.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Navigate</span>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#gallery">Work</a></li>
+        <li><a href="#contact-footer">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Commissions</span>
+      <ul>
+        <li><a href="#contact-footer">Editorial</a></li>
+        <li><a href="#contact-footer">Fine Art Prints</a></li>
+        <li><a href="#contact-footer">Commercial</a></li>
+        <li><a href="#contact-footer">Documentary</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cf-bottom">
+    <p>© 2025 Elara Voss — All rights reserved</p>
+    <a href="https://www.madebydhoop.co.uk" target="_blank" rel="noopener noreferrer" class="footer-dhoop">Website by Dhoop</a>
+  </div>
+</section>
+
 </main>
-<div class="strip-ui">
-  <div class="strip-labels"><span id="imageCount"></span></div>
-  <div class="strip" id="strip">
-    <div class="item"><img fetchpriority="high" loading="eager" src="https://images.unsplash.com/photo-1549068106-b024baf5062d?q=80&w=687&auto=format&fit=crop" alt="Theory Street Energy"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">01</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 01</div><div class="item-desc-title">Street Energy</div><div class="item-desc-body">Bold colour, easy silhouette. The yellow set that owns the room.</div><a href="#" class="item-buy" id="buyLink">Buy Now</a></div><a href="#" class="item-buy">Buy Now</a></div>
-    <div class="item"><img src="https://images.unsplash.com/photo-1644264811408-68025d001fd6?q=80&w=735&auto=format&fit=crop" alt="Theory Red Noise"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">02</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 02</div><div class="item-desc-title">Red Noise</div><div class="item-desc-body">Graphic tee, oversized attitude. Urban edge, zero effort.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img fetchpriority="high" loading="eager" src="https://images.unsplash.com/photo-1729375874763-45ddfc9feec1?q=80&w=688&auto=format&fit=crop" alt="Theory Aqua Edit"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">03</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 03</div><div class="item-desc-title">Aqua Edit</div><div class="item-desc-body">A chromatic moment. Vivid tones for those who refuse to blend in.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1666414135022-ba42cf2aa17e?q=80&w=735&auto=format&fit=crop" alt="Theory Gold Hour"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">04</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 04</div><div class="item-desc-title">Gold Hour</div><div class="item-desc-body">Sun-kissed and effortless. Statement jewellery, minimal everything else.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1613984897875-8675e63809c7?q=80&w=700&auto=format&fit=crop" alt="Theory Dark Stripe"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">05</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 05</div><div class="item-desc-title">Dark Stripe</div><div class="item-desc-body">Wide-leg tailoring in monochrome. Sharp lines, softer mood.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1630952326960-751f8df2fcc2?q=80&w=687&auto=format&fit=crop" alt="Theory Floral Study"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">06</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 06</div><div class="item-desc-title">Floral Study</div><div class="item-desc-body">Printed silk, open air. Romance done on your own terms.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1557744685-8228ebbb5ad5?q=80&w=687&auto=format&fit=crop" alt="Theory City Rouge"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">07</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 07</div><div class="item-desc-title">City Rouge</div><div class="item-desc-body">Bordeaux coat, full stop. The piece that carries the whole season.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=687&auto=format&fit=crop" alt="Theory Neutral Ground"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">08</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 08</div><div class="item-desc-title">Neutral Ground</div><div class="item-desc-body">Texture over colour. Tactile fabrics that speak quietly, confidently.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?q=80&w=687&auto=format&fit=crop" alt="Theory The Rail"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">09</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 09</div><div class="item-desc-title">The Rail</div><div class="item-desc-body">Wardrobe as architecture. Everything hung with intention.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?q=80&w=687&auto=format&fit=crop" alt="Theory Milan Grey"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">10</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 10</div><div class="item-desc-title">Milan Grey</div><div class="item-desc-body">Cathedral light, powder blue coat. European cool, perfectly composed.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?q=80&w=1170&auto=format&fit=crop" alt="Theory Clean Sole"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">11</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 11</div><div class="item-desc-title">Clean Sole</div><div class="item-desc-body">White trainers, dark denim. The foundation every outfit needs.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1503341733017-1901578f9f1e?q=80&w=1170&auto=format&fit=crop" alt="Theory Woven Air"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">12</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 12</div><div class="item-desc-title">Woven Air</div><div class="item-desc-body">Open-knit poncho, natural fibre. Effortless structure, warm weight.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1678872844677-d650b788709b?q=80&w=765&auto=format&fit=crop" alt="Theory Soft Pink"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">13</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 13</div><div class="item-desc-title">Soft Pink</div><div class="item-desc-body">Ruffled romance for the unconvinced romantic. Delicate but deliberate.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-    <div class="item"><img loading="lazy" src="https://images.unsplash.com/photo-1600328759671-85927887458d?q=80&w=687&auto=format&fit=crop" alt="Theory The Sprint"/><div class="item-shade"></div><div class="item-tag">THEORY</div><div class="item-n">14</div><div class="item-desc"><div class="item-desc-label">THEORY — Look 14</div><div class="item-desc-title">The Sprint</div><div class="item-desc-body">Shorts, open road, no plan. Movement as a fashion statement.</div><a href="#" class="item-buy">Buy Now</a></div></div>
-  </div>
-  <div class="prog-wrap"><div class="prog" id="prog"></div></div>
-</div>
 
-<!-- about panel -->
-<div class="about-panel" id="aboutPanel">
-  <div class="about-close" id="aboutClose">Close ↓</div>
-  <div class="about-panel-header">About — Theory</div>
-  <div class="about-scroll-hint" id="aboutScrollHint">
-    <span class="about-scroll-label">Scroll for Contact</span>
-    <div class="about-scroll-arrow"></div>
-  </div>
-  <div class="about-panel-body">THEORY was built on the idea that good clothing already exists.<br><br>Hidden in the rhythm of London, THEORY is a curated second-hand store shaped by vintage culture, timeless design, and everyday individuality. We source pieces with character — worn leather, faded denim, oversized tailoring, old sportswear, heavyweight basics — clothing that carries history and still feels relevant now.<br><br>Every item is chosen for its quality, fit, texture, and story. No fast fashion. No throwaway trends. Just garments made to be worn again, styled differently, and kept longer.<br><br>THEORY is for people who value expression over labels and authenticity over excess. A space where vintage meets modern street culture, and where personal style comes before everything else.<br><br>London inspired. Vintage driven. Worn with intention.</div>
-  
-</div>
-
-<!-- scroll hint -->
-<div class="scroll-hint" id="scrollHint">
-  <span class="scroll-hint-label">Scroll</span>
-  <div class="scroll-hint-arrow"></div>
-</div>
-
-
-<!-- contact panel -->
-<div class="contact-panel" id="contactPanel">
-  <div class="contact-close" id="contactClose">Close ↓</div>
-  <div class="contact-panel-header">Contact — Theory</div>
-  <div class="contact-panel-title" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(32px,7vw,90px);line-height:1;letter-spacing:-.01em;color:#000;">Seen something you like? Get in touch.</div>
-  <div style="display:flex; flex-direction:column; gap:6px; margin-top: 8px;">
-    <a href="tel:+441234567890" style="font-size:11px;font-weight:300;letter-spacing:.08em;color:rgba(0,0,0,.75);text-decoration:none;display:block;margin-bottom:4px;">+44 (0) 1234 567 890</a><a href="mailto:hello@theory.co.uk" style="font-size:11px;font-weight:300;letter-spacing:.08em;color:rgba(0,0,0,.75);text-decoration:none;">hello@theory.co.uk</a>
-    <span style="font-size:11px;font-weight:300;letter-spacing:.08em;color:rgba(0,0,0,.7);">London, United Kingdom</span>
-  </div>
-  <div class="contact-footer">
-    <div class="contact-footer-col">
-      <div class="contact-footer-col-title">Navigate</div>
-      <a href="#" class="contact-footer-link">Latest</a>
-      <a href="#" class="contact-footer-link" id="footAboutLink">About</a>
-      <a href="#" class="contact-footer-link" id="footContactLink">Contact</a>
-    </div>
-    <div class="contact-footer-col">
-      <div class="contact-footer-col-title">Follow</div>
-      <a href="https://linkedin.com" target="_blank" class="contact-footer-link">LinkedIn</a>
-      <a href="https://facebook.com" target="_blank" class="contact-footer-link">Facebook</a>
-      <a href="https://x.com" target="_blank" class="contact-footer-link">X / Twitter</a>
-    </div>
-    <div class="contact-footer-col">
-      <div class="contact-footer-col-title">Legal</div>
-      <a href="#" class="contact-footer-link">Privacy Policy</a>
-      <a href="#" class="contact-footer-link">Terms &amp; Conditions</a>
-      <div class="contact-footer-copy" style="margin-top:8px;color:rgba(0,0,0,.4);">© 2026 Theory.<br>All rights reserved.</div>
-    </div>
-  </div>
-</div>
-
-<!-- mobile -->
-<div class="mobile-layout">
-  
-  <div class="mobile-items" id="mobileItems">
-    <div class="mobile-item">
-      <img fetchpriority="high" loading="eager" src="https://images.unsplash.com/photo-1549068106-b024baf5062d?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 01</div>
-        <div class="mobile-item-info-title">Street Energy</div>
-        <div class="mobile-item-info-body">Bold colour, easy silhouette. The yellow set that owns the room.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">01</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1644264811408-68025d001fd6?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 02</div>
-        <div class="mobile-item-info-title">Red Noise</div>
-        <div class="mobile-item-info-body">Graphic tee, oversized attitude. Urban edge, zero effort.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">02</div>
-    </div>
-    <div class="mobile-item">
-      <img fetchpriority="high" loading="eager" src="https://images.unsplash.com/photo-1729375874763-45ddfc9feec1?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 03</div>
-        <div class="mobile-item-info-title">Aqua Edit</div>
-        <div class="mobile-item-info-body">A chromatic moment. Vivid tones for those who refuse to blend in.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">03</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1666414135022-ba42cf2aa17e?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 04</div>
-        <div class="mobile-item-info-title">Gold Hour</div>
-        <div class="mobile-item-info-body">Sun-kissed and effortless. Statement jewellery, minimal everything else.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">04</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1613984897875-8675e63809c7?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 05</div>
-        <div class="mobile-item-info-title">Dark Stripe</div>
-        <div class="mobile-item-info-body">Wide-leg tailoring in monochrome. Sharp lines, softer mood.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">05</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1630952326960-751f8df2fcc2?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 06</div>
-        <div class="mobile-item-info-title">Floral Study</div>
-        <div class="mobile-item-info-body">Printed silk, open air. Romance done on your own terms.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">06</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1557744685-8228ebbb5ad5?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 07</div>
-        <div class="mobile-item-info-title">City Rouge</div>
-        <div class="mobile-item-info-body">Bordeaux coat, full stop. The piece that carries the whole season.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">07</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 08</div>
-        <div class="mobile-item-info-title">Neutral Ground</div>
-        <div class="mobile-item-info-body">Texture over colour. Tactile fabrics that speak quietly.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">08</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 09</div>
-        <div class="mobile-item-info-title">The Rail</div>
-        <div class="mobile-item-info-body">Wardrobe as architecture. Everything hung with intention.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">09</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 10</div>
-        <div class="mobile-item-info-title">Milan Grey</div>
-        <div class="mobile-item-info-body">Cathedral light, powder blue coat. European cool.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">10</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 11</div>
-        <div class="mobile-item-info-title">Clean Sole</div>
-        <div class="mobile-item-info-body">White trainers, dark denim. The foundation every outfit needs.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">11</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 12</div>
-        <div class="mobile-item-info-title">Woven Air</div>
-        <div class="mobile-item-info-body">Open-knit poncho, natural fibre. Effortless structure.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">12</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1678872844677-d650b788709b?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 13</div>
-        <div class="mobile-item-info-title">Soft Pink</div>
-        <div class="mobile-item-info-body">Ruffled romance for the unconvinced romantic.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">13</div>
-    </div>
-    <div class="mobile-item">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1600328759671-85927887458d?w=412&q=60&auto=format&fit=crop" alt=""/>
-      <div class="mobile-item-overlay"></div>
-      <div class="mobile-item-info">
-        <div class="mobile-item-info-label">Look 14</div>
-        <div class="mobile-item-info-title">The Sprint</div>
-        <div class="mobile-item-info-body">Shorts, open road, no plan. Movement as fashion.</div><button class="mobile-item-buy" id-role="buyNow">Buy Now</button>
-      </div>
-      <div class="mobile-item-n">14</div>
-    </div>
-  </div>
-  
-  <!-- Mobile About Section -->
-  <div class="mobile-about">
-    <div class="mobile-section-label">About — Theory</div>
-    <div class="mobile-section-body">THEORY was built on the idea that good clothing already exists.<br><br>Hidden in the rhythm of London, THEORY is a curated second-hand store shaped by vintage culture, timeless design, and everyday individuality. We source pieces with character — worn leather, faded denim, oversized tailoring, old sportswear, heavyweight basics — clothing that carries history and still feels relevant now.<br><br>Every item is chosen for its quality, fit, texture, and story. No fast fashion. No throwaway trends. Just garments made to be worn again, styled differently, and kept longer.<br><br>THEORY is for people who value expression over labels and authenticity over excess. A space where vintage meets modern street culture, and where personal style comes before everything else.<br><br>London inspired. Vintage driven. Worn with intention.</div>
-  </div>
-
-  <!-- Mobile Contact Section -->
-  <div class="mobile-contact">
-    <div class="mobile-section-label">Contact — Theory</div>
-    <div class="mobile-contact-title">Seen something you like? Get in touch.</div>
-    <a href="tel:+441234567890" class="mobile-contact-detail">+44 (0) 1234 567 890</a>
-    <a href="mailto:hello@theory.co.uk" class="mobile-contact-detail">hello@theory.co.uk</a>
-    <span class="mobile-contact-detail">London, United Kingdom</span>
-    <div class="mobile-contact-socials">
-      <a href="https://linkedin.com" target="_blank" class="mobile-contact-social">LinkedIn</a>
-      <a href="https://facebook.com" target="_blank" class="mobile-contact-social">Facebook</a>
-      <a href="https://x.com" target="_blank" class="mobile-contact-social">X</a>
-    </div>
-    <div class="mobile-contact-copy">© 2026 Theory. All rights reserved.</div>
-  </div>
-
-
-</div>
-
-<header>
-  <a href="#" class="h-logo" id="logoLink">THEORY</a>
-  <div class="h-menu-btn" id="menuBtn">Menu</div>
-</header>
-
-<div class="nav-overlay" id="navOverlay">
-  <nav>
-    <a href="#">Latest</a>
-    <a href="#" id="navAbout">About</a>
-    <a href="#" id="navContact">Contact</a>
-  </nav>
-  <div class="nav-footer">
-    <div class="nav-socials">
-      <a href="https://linkedin.com" target="_blank" class="nav-social-link">LinkedIn</a>
-      <a href="https://facebook.com" target="_blank" class="nav-social-link">Facebook</a>
-      <a href="https://x.com" target="_blank" class="nav-social-link">X</a>
-    </div>
-    <span>2024 Collection</span>
-  </div>
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-spinner" id="lbSpinner"></div>
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-prev"  id="lbPrev"  aria-label="Previous">←</button>
+  <button class="lb-next"  id="lbNext"  aria-label="Next">→</button>
+  <span   class="lb-counter" id="lbCounter"></span>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-meta"><span class="lb-title" id="lbTitle"></span><span class="lb-loc" id="lbLoc"></span></div>
 </div>
 
 <script>
-  const cur = document.getElementById('cur');
-  const strip = document.getElementById('strip');
-  const items = strip.querySelectorAll('.item');
-  const menuBtn = document.getElementById('menuBtn');
-  const navOverlay = document.getElementById('navOverlay');
-  const aboutPanel = document.getElementById('aboutPanel');
-  const aboutClose = document.getElementById('aboutClose');
-  const scrollHint = document.getElementById('scrollHint');
-  const navAbout = document.getElementById('navAbout');
+/* NAV — scrolled state switches colours */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 80), { passive:true });
 
-  document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+/* MOBILE MENU — close on anchor click */
+const hamburger = document.getElementById('hamburger');
+const overlay   = document.getElementById('mobileOverlay');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  overlay.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  navEl.classList.toggle('overlay-open', open);
+});
+overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  hamburger.classList.remove('open'); overlay.classList.remove('open');
+  document.body.style.overflow = ''; navEl.classList.remove('overlay-open');
+}));
 
-  // ── menu toggle ──
-  let menuOpen = false;
-  function openMenu() {
-    menuOpen = true;
-    navOverlay.classList.add('open');
-    document.body.classList.add('menu-open');
-    menuBtn.textContent = 'Close';
-  }
-  function closeMenu() {
-    menuOpen = false;
-    navOverlay.classList.remove('open');
-    document.body.classList.remove('menu-open');
-    menuBtn.textContent = 'Menu';
-  }
-  menuBtn.addEventListener('click', () => { menuOpen ? closeMenu() : openMenu(); });
+/* SCROLL REVEAL */
+const rObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); rObs.unobserve(e.target); } });
+}, { threshold:0.07 });
+document.querySelectorAll('.fade-up,.fade-in').forEach(el => rObs.observe(el));
 
-  // ── about panel ──
-  let aboutOpen = false;
-  function openAbout() {
-    closeContact();           // always clear contact before showing about
-    aboutOpen = true;
-    aboutPanel.classList.add('visible');
-    scrollHint.classList.add('hidden');
-    closeMenu();
-  }
-  function closeAbout() {
-    aboutOpen = false;
-    aboutPanel.classList.remove('visible');
-    scrollHint.classList.remove('hidden');
-  }
+/* PAR-CELL ENTRANCE */
+const cells = document.querySelectorAll('.par-cell');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); cObs.unobserve(e.target); } });
+}, { threshold:0.05 });
+cells.forEach((el,i) => { el.style.transitionDelay=(i*.07)+'s'; cObs.observe(el); });
 
-  aboutClose.addEventListener('click', closeAbout);
-  navAbout.addEventListener('click', e => { e.preventDefault(); openAbout(); });
-
-  // Logo — close all panels and return to top
-  document.getElementById('logoLink').addEventListener('click', e => {
-    e.preventDefault();
-    closeAbout();
-    closeContact();
-    closeMenu();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.querySelector('.mobile-layout') && (document.querySelector('.mobile-layout').scrollTop = 0);
+/* BACKGROUND-POSITION PARALLAX */
+const bgDivs = Array.from(document.querySelectorAll('.par-cell-bg'));
+function runParallax() {
+  const wh = window.innerHeight;
+  bgDivs.forEach(bg => {
+    const cell = bg.parentElement;
+    const speed = parseFloat(cell.dataset.speed)||0.4;
+    const rect  = cell.getBoundingClientRect();
+    const p     = Math.max(0,Math.min(1,1-(rect.bottom/(wh+rect.height))));
+    bg.style.backgroundPosition='center '+(20+p*speed*120).toFixed(1)+'%';
   });
-  document.getElementById('navContact').addEventListener('click', e => { e.preventDefault(); openAbout(); openContact(); });
+}
+let pRaf=false;
+window.addEventListener('scroll',()=>{ if(!pRaf){pRaf=true;requestAnimationFrame(()=>{pRaf=false;runParallax();});} },{passive:true});
+window.addEventListener('resize',runParallax);
+window.addEventListener('load',runParallax);
+runParallax();
 
-  // Mobile buy now — same as navContact
-  document.querySelectorAll('[id-role="buyNow"]').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      openContact();
-    });
-  });
+/* HERO → GALLERY COLOUR FADE */
+const heroEl    = document.getElementById('hero');
+const galleryEl = document.getElementById('gallery');
+let totalDist=0;
+function cacheH() { if(heroEl&&galleryEl) totalDist=heroEl.offsetHeight+galleryEl.offsetHeight; }
+const aR=101,aG=124,aB=200,bR=10,bG=10,bB=10;
 
-  // ── contact panel ──
-  const contactPanel = document.getElementById('contactPanel');
-  const contactClose = document.getElementById('contactClose');
-  let contactOpen = false;
+function updateFade() {
+  if(!totalDist) return;
+  const p=Math.min(window.scrollY/(totalDist*0.65),1);
+  const col='rgb('+Math.round(aR+(bR-aR)*p)+','+Math.round(aG+(bG-aG)*p)+','+Math.round(aB+(bB-aB)*p)+')';
+  heroEl.style.background    = col;
+  galleryEl.style.background = col;
 
-  function openContact() {
-    contactOpen = true;
-    contactPanel.classList.add('visible');
-  }
-  function closeContact() {
-    contactOpen = false;
-    contactPanel.classList.remove('visible');
-  }
+  const onDark = p > 0.25;
+  const tMain  = onDark ? '#f2f0ec'              : '#1a1916';
+  const tMid   = onDark ? 'rgba(242,240,236,.75)' : 'rgba(26,25,22,.8)';
+  const tFaint = onDark ? 'rgba(242,240,236,.55)' : 'rgba(26,25,22,.6)';
+  const tGhost = onDark ? 'rgba(242,240,236,.25)' : 'rgba(26,25,22,.3)';
+  const div    = onDark ? 'rgba(242,240,236,.12)' : 'rgba(26,25,22,.15)';
 
-  contactClose.addEventListener('click', closeContact);
+  /* Hero text */
+  const h1El = heroEl.querySelector('h1');
+  const h1Em = heroEl.querySelector('h1 em');
+  const intro= heroEl.querySelector('.hero-intro');
+  const tag  = heroEl.querySelector('.hero-tag');
+  const stats= heroEl.querySelector('.hero-stats');
+  const btnO = heroEl.querySelector('.btn-outline');
+  if(h1El)  h1El.style.color  = tMain;
+  if(h1Em)  h1Em.style.color  = tGhost;
+  if(intro) intro.style.color = tMid;
+  if(tag)   tag.style.color   = tFaint;
+  if(btnO){ btnO.style.color=tMain; btnO.style.borderColor=onDark?'rgba(242,240,236,.4)':'rgba(26,25,22,.4)'; }
+  heroEl.querySelectorAll('.hero-stat-num').forEach(el=>el.style.color=tMain);
+  heroEl.querySelectorAll('.hero-stat-label').forEach(el=>el.style.color=tFaint);
+  heroEl.querySelectorAll('.hero-stat').forEach(el=>el.style.borderRightColor=div);
+  if(stats) stats.style.borderTopColor=div;
 
-  // Buy Now — close image, open contact directly (skip about)
-  document.querySelectorAll('.item-buy').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      strip.classList.remove('active');
-      items.forEach(i => i.classList.remove('hovered'));
-      cur.classList.remove('big');
-      setTimeout(() => {
-        // Open contact directly without touching about
-        contactOpen = true;
-        contactPanel.classList.add('visible');
-        scrollHint.classList.add('hidden');
-        closeMenu();
-      }, 350);
-    });
-  });
-  document.getElementById('footAboutLink').addEventListener('click', e => { e.preventDefault(); closeContact(); });
-  document.getElementById('footContactLink').addEventListener('click', e => { e.preventDefault(); openContact(); });
+  /* Gallery text */
+  const gH2  = galleryEl.querySelector('h2');
+  const gH2Em= galleryEl.querySelector('h2 em');
+  const gInt = galleryEl.querySelector('.gallery-intro');
+  const gEye = galleryEl.querySelector('.section-eyebrow');
+  if(gH2)   gH2.style.color   = tMain;
+  if(gH2Em) gH2Em.style.color = tGhost;
+  if(gInt)  gInt.style.color  = tMid;
+  if(gEye){ gEye.style.color=tFaint; gEye.style.setProperty('--eye-line',onDark?'rgba(242,240,236,.4)':'rgba(26,25,22,.5)'); }
+  galleryEl.querySelectorAll('.par-meta-title').forEach(el=>el.style.color=tMain);
+  galleryEl.querySelectorAll('.par-meta-loc').forEach(el=>el.style.color=tFaint);
+  galleryEl.querySelectorAll('.par-meta-num').forEach(el=>el.style.color=onDark?'rgba(242,240,236,.1)':'rgba(26,25,22,.1)');
+  galleryEl.querySelectorAll('.par-meta').forEach(el=>el.style.borderTopColor=div);
+}
+let fRaf=null;
+window.addEventListener('scroll',()=>{ if(fRaf)return;fRaf=requestAnimationFrame(()=>{fRaf=null;updateFade();}); },{passive:true});
+window.addEventListener('load',()=>{cacheH();updateFade();});
+window.addEventListener('resize',cacheH);
 
-  // scroll down anywhere on page to reveal about, scroll from about reveals contact
-  let lastY = 0;
-  // Fire instantly on first scroll event, then lock for 1s so trackpad
-  // continuous scroll can't chain-trigger the next panel
-  let scrollFired = false;
+/* LIGHTBOX */
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+const lbTitle=document.getElementById('lbTitle'),lbLoc=document.getElementById('lbLoc');
+const lbCounter=document.getElementById('lbCounter'),lbSpinner=document.getElementById('lbSpinner');
+const lbClose=document.getElementById('lbClose'),lbPrev=document.getElementById('lbPrev'),lbNext=document.getElementById('lbNext');
+const allCells=Array.from(document.querySelectorAll('.par-cell[data-index]')).sort((a,b)=>+a.dataset.index-+b.dataset.index);
+let cur=0;
+function lbOpen(i){cur=i;lb.classList.add('open');document.body.style.overflow='hidden';lbLoad(i);}
+function lbLoad(i){
+  const c=allCells[i];lbImg.style.opacity='0';lbSpinner.classList.remove('hidden');
+  lbTitle.textContent=c.dataset.title;lbLoc.textContent=c.dataset.loc;lbCounter.textContent=(i+1)+' / '+allCells.length;
+  const t=new Image();t.onload=()=>{lbImg.src=c.dataset.img;lbImg.alt=c.dataset.title;lbSpinner.classList.add('hidden');requestAnimationFrame(()=>{lbImg.style.opacity='1';});};t.src=c.dataset.img;
+  lbPrev.style.visibility=i===0?'hidden':'visible';
+  lbNext.style.visibility=i===allCells.length-1?'hidden':'visible';
+}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lbImg.src='';}
+lbClose.addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+lbPrev.addEventListener('click',()=>{if(cur>0)lbLoad(--cur);});
+lbNext.addEventListener('click',()=>{if(cur<allCells.length-1)lbLoad(++cur);});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft'&&cur>0)lbLoad(--cur);
+  if(e.key==='ArrowRight'&&cur<allCells.length-1)lbLoad(++cur);
+});
+let tx=null;
+lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',e=>{
+  if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)<40)return;
+  if(dx<0&&cur<allCells.length-1)lbLoad(++cur);
+  if(dx>0&&cur>0)lbLoad(--cur);
+});
+document.querySelectorAll('.par-cell-click').forEach(el=>{
+  el.addEventListener('click',()=>lbOpen(+el.closest('.par-cell').dataset.index));
+});
 
-  document.addEventListener('wheel', e => {
-    if (scrollFired) return;
-    if (Math.abs(e.deltaY) < 8) return;
-
-    scrollFired = true;
-    setTimeout(() => { scrollFired = false; }, 1000);
-
-    if (e.deltaY > 0 && !aboutOpen && !contactOpen) {
-      // Close any open image first, then open about
-      if (strip.classList.contains('active')) {
-        strip.classList.remove('active');
-        items.forEach(i => i.classList.remove('hovered'));
-        cur.classList.remove('big');
-        setTimeout(() => openAbout(), 400);
-      } else {
-        openAbout();
-      }
-    }
-    else if (e.deltaY > 0 && aboutOpen && !contactOpen) { openContact(); }
-    else if (e.deltaY < 0 && contactOpen) { closeContact(); }
-    else if (e.deltaY < 0 && aboutOpen && !contactOpen) { closeAbout(); }
-  }, { passive: true });
-
-  // Touch swipe — desktop/tablet only, disabled on mobile phones
-  if (window.innerWidth > 768) {
-    document.addEventListener('touchstart', e => { lastY = e.touches[0].clientY; }, { passive: true });
-    document.addEventListener('touchend', e => {
-      const dy = lastY - e.changedTouches[0].clientY;
-      if (dy > 20 && !aboutOpen && !contactOpen) { openAbout(); return; }
-      if (dy > 20 && aboutOpen && !contactOpen) { openContact(); return; }
-      if (dy < -20 && contactOpen) { closeContact(); return; }
-      if (dy < -20 && aboutOpen) { closeAbout(); return; }
-    }, { passive: true });
-  }
-
-  // strip
-  items.forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      cur.classList.add('big');
-      strip.classList.add('active');
-      // add new hovered FIRST, then remove others — prevents z-index flicker
-      item.classList.add('hovered');
-      items.forEach(i => { if (i !== item) i.classList.remove('hovered'); });
-    });
-  });
-  let leaveTimer = null;
-
-  strip.addEventListener('mouseleave', () => {
-    // Debounce: only reset if mouse hasn't re-entered within 80ms
-    // This prevents the flicker when moving right-to-left across the 2px gap between items
-    leaveTimer = setTimeout(() => {
-      cur.classList.remove('big');
-      strip.classList.remove('active');
-      items.forEach(i => i.classList.remove('hovered'));
-    }, 80);
-  });
-
-  strip.addEventListener('mouseenter', () => {
-    // Cancel any pending reset if mouse comes back in
-    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
-  });
-
-  // fit THEORY
-  let heroFitted = false;
-  function fitHero() {
-    const word = document.getElementById('heroWord');
-    const inner = document.getElementById('heroInner');
-    if (!word || !inner) return;
-
-    // Disable transition during measurement to avoid flash
-    word.style.transition = 'none';
-
-    const seed = 200;
-    word.style.fontSize = '0px';
-    word.style.visibility = 'visible';
-    void word.offsetHeight;
-
-    word.style.fontSize = seed + 'px';
-    void word.offsetHeight;
-
-    const naturalW = inner.scrollWidth;
-    if (naturalW === 0) return;
-
-    const viewW = Math.round(window.innerWidth);
-    const finalSize = (viewW / naturalW) * seed;
-    word.style.fontSize = finalSize + 'px';
-    void word.offsetHeight;
-
-    // Re-enable smooth transition after first paint
-    requestAnimationFrame(() => {
-      word.style.transition = 'font-size 0.2s ease-out';
-    });
-
-    inner.classList.add('animate');
-    heroFitted = true;
-  }
-
-  // Set image count
-  const count = strip.querySelectorAll('.item').length;
-  document.getElementById('imageCount').textContent = '(' + count + ')';
-  function fitMobileHero() {
-    const mw = document.querySelector('.mobile-hero-word');
-    if (!mw) return;
-    const seed = 200;
-    mw.style.fontSize = seed + 'px';
-    mw.style.position = 'fixed';
-    mw.style.top = '-9999px';
-    mw.style.visibility = 'visible';
-    void mw.offsetWidth;
-    const naturalW = mw.offsetWidth;
-    mw.style.position = '';
-    mw.style.top = '';
-    if (naturalW === 0) return;
-    const finalSize = (window.innerWidth / naturalW) * seed * 0.97;
-    mw.style.fontSize = finalSize + 'px';
-    mw.style.visibility = 'visible';
-  }
-
-  // Mobile buy now — open contact panel directly
-  document.querySelectorAll('.mobile-item-buy').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      e.preventDefault();
-      const cp = document.getElementById('contactPanel');
-      const sh = document.getElementById('scrollHint');
-      if (cp) { cp.classList.add('visible'); contactOpen = true; }
-      if (sh) sh.classList.add('hidden');
-    });
-  });
-
-  // Mobile tap — expand clicked image, collapse previous. Scroll does nothing.
-  document.querySelectorAll('.mobile-item').forEach(item => {
-    item.addEventListener('click', () => {
-      if (item.classList.contains('active')) return; // already open, do nothing
-      document.querySelectorAll('.mobile-item.active').forEach(i => i.classList.remove('active'));
-      item.classList.add('active');
-    });
-  });
-
-  document.fonts.ready.then(() => {
-    fitHero();
-    fitMobileHero();
-    // Retry at increasing intervals to catch any late layout
-    setTimeout(() => fitMobileHero(), 100);
-    setTimeout(() => fitMobileHero(), 400);
-    setTimeout(() => fitMobileHero(), 900);
-  });
-  window.addEventListener('load', () => {
-    fitHero();
-    fitMobileHero();
-    setTimeout(() => fitMobileHero(), 200);
-  });
-  // Debounced resize/zoom handler - 150ms debounce to avoid reflow thrash
-  let resizeTimer = null;
-  function onResize() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      requestAnimationFrame(() => { fitHero(); fitMobileHero(); });
-    }, 150);
-  }
-  const ro = new ResizeObserver(onResize);
-  ro.observe(document.documentElement);
-  window.addEventListener('resize', onResize);
+/* FORM */
+const form=document.getElementById('contactForm'),submitBtn=document.getElementById('submitBtn'),formSuccess=document.getElementById('formSuccess');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();submitBtn.disabled=true;submitBtn.textContent='Sending…';
+  try{
+    const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+    if(res.ok){form.style.display='none';formSuccess.classList.add('show');}
+    else{submitBtn.disabled=false;submitBtn.textContent='Send message';alert('Something went wrong — please email directly.');}
+  }catch{submitBtn.disabled=false;submitBtn.textContent='Send message';alert('Connection error — please email directly.');}
+});
 </script>
+
 </body>
 </html>

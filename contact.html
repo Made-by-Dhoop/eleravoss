@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Elara Voss Photographer</title>
+<meta name="description" content="Book a commission or get in touch with Elara Voss. Fine-art and editorial photography based in London.">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"></noscript>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:       #0a0a0a;
+  --surface:  #111111;
+  --border:   #1e1e1e;
+  --mid:      #666666;
+  --light:    #aaaaaa;
+  --white:    #f5f3ef;
+  --accent:   #00f5a0;
+  --edge:     clamp(1.5rem, 5vw, 5rem);
+  --gap:      clamp(4rem, 8vw, 8rem);
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor.grow { width: 40px; height: 40px; opacity: 0.6; }
+
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+body { animation: fadeIn 0.5s ease both; }
+body.leaving { animation: fadeOut 0.35s ease both; pointer-events: none; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem var(--edge);
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+.nav-logo-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--white); }
+.nav-logo-sub  { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-top: 1px; }
+
+nav ul { list-style: none; display: flex; gap: 2.5rem; align-items: center; }
+nav ul a {
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--light);
+  text-decoration: none; transition: color 0.2s;
+  position: relative;
+}
+nav ul a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+nav ul a:hover { color: var(--white); }
+nav ul a:hover::after, nav ul a.active::after { width: 100%; }
+nav ul a.active { color: var(--accent); }
+
+.nav-cta {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); text-decoration: none;
+  padding: 0.5rem 1.2rem; border: 1px solid rgba(0,245,160,0.3);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-cta:hover { background: rgba(0,245,160,0.08); border-color: var(--accent); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 1px; background: var(--white); transition: transform 0.3s, opacity 0.3s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-overlay {
+  position: fixed; inset: 0; background: var(--bg); z-index: 90;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--edge); padding-top: 6rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s;
+}
+.mobile-overlay.open { opacity: 1; pointer-events: all; }
+.mobile-nav-links { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.mobile-nav-links li { border-bottom: 1px solid var(--border); }
+.mobile-nav-links li:first-child { border-top: 1px solid var(--border); }
+.mobile-nav-links a { display: block; font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: 0.05em; color: var(--white); text-decoration: none; padding: 0.6rem 0; transition: color 0.2s; }
+.mobile-nav-links a:hover { color: var(--accent); }
+.mobile-cta { margin-top: 2rem; font-size: 0.8rem; color: var(--accent); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* CONTACT HERO */
+#contact-hero {
+  padding-top: 8rem; padding-bottom: 0;
+  padding-left: var(--edge); padding-right: var(--edge);
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end;
+  padding-bottom: var(--gap);
+}
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.68rem; font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--mid); margin-bottom: 1.5rem;
+}
+.section-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 7rem);
+  letter-spacing: 0.04em; line-height: 0.95;
+  color: var(--white);
+}
+
+.contact-intro {
+  font-size: 0.9rem; color: var(--mid); line-height: 1.85;
+  max-width: 44ch; margin-bottom: 3rem;
+}
+
+.contact-detail {
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.contact-detail-item {
+  display: flex; flex-direction: column; gap: 0.2rem;
+}
+.contact-detail-label {
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid);
+}
+.contact-detail-value {
+  font-size: 0.9rem; color: var(--white); text-decoration: none;
+  transition: color 0.2s;
+}
+a.contact-detail-value:hover { color: var(--accent); }
+
+/* FORM SECTION */
+#contact-form {
+  padding: var(--gap) var(--edge);
+}
+
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border);
+  max-width: 1000px;
+}
+
+.form-left, .form-right {
+  background: var(--bg); padding: clamp(2rem, 4vw, 4rem);
+}
+
+.form-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  letter-spacing: 0.04em; color: var(--white);
+  margin-bottom: 2rem; line-height: 1;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+
+label {
+  display: block; font-size: 0.68rem; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 0.5rem;
+}
+
+input, textarea, select {
+  display: block; width: 100%;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 300;
+  padding: 0.8rem 1rem;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none; appearance: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  background: #0f0f0f;
+}
+
+input::placeholder, textarea::placeholder { color: var(--mid); }
+
+textarea { resize: vertical; min-height: 140px; }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+select option { background: var(--surface); }
+
+.btn-submit {
+  width: 100%; padding: 1rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--bg);
+  background: var(--accent); border: none; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.form-note { font-size: 0.72rem; color: var(--mid); margin-top: 0.8rem; }
+
+/* Success state */
+.form-success {
+  display: none; text-align: center;
+  padding: 3rem 2rem;
+}
+.form-success.show { display: block; }
+.form-success-icon {
+  font-size: 2rem; margin-bottom: 1rem;
+  display: block;
+}
+.form-success h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; letter-spacing: 0.06em;
+  color: var(--accent); margin-bottom: 0.5rem;
+}
+.form-success p { font-size: 0.85rem; color: var(--mid); }
+
+/* Detail panel */
+.detail-panel {
+  display: flex; flex-direction: column; gap: 2.5rem;
+}
+.detail-block {}
+.detail-block-title {
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 0.5rem;
+}
+.detail-block-value {
+  font-size: 0.9rem; color: var(--light); line-height: 1.7;
+}
+.detail-block-value a { color: var(--light); text-decoration: none; transition: color 0.2s; }
+.detail-block-value a:hover { color: var(--accent); }
+
+/* Divider */
+.detail-divider { height: 1px; background: var(--border); }
+
+/* FOOTER */
+footer {
+  padding: 3rem var(--edge);
+  background: var(--bg); border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 2rem;
+  padding-bottom: 2rem; margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.08em; color: var(--white); text-decoration: none; }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-social { display: flex; gap: 1.5rem; }
+.footer-social a { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+.footer-social a:hover { color: var(--accent); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { font-size: 0.7rem; color: var(--border); }
+.footer-dhoop { font-size: 0.7rem; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+.footer-dhoop:hover { color: var(--accent); }
+
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  nav ul, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  #contact-hero { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .footer-links { flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-name">Elara Voss</span>
+    <span class="nav-logo-sub">Photographer</span>
+  </a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Book a Session</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="mobile-cta">Book a Session →</a>
+</div>
+
+<main>
+
+<section id="contact-hero">
+  <div class="fade-up">
+    <span class="section-label">Get in Touch</span>
+    <h1>Let's make<br>something<br>lasting.</h1>
+  </div>
+  <div class="fade-up">
+    <p class="contact-intro">
+      Whether you have a brief in mind or just a feeling you can't quite articulate — I'm interested. Every project begins with a conversation.
+    </p>
+    <div class="contact-detail">
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Email</span>
+        <a href="mailto:hello@elaravoss.com" class="contact-detail-value">hello@elaravoss.com</a>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Based in</span>
+        <span class="contact-detail-value">London, UK — available worldwide</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Response time</span>
+        <span class="contact-detail-value">Within 48 hours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-form">
+  <div class="form-grid fade-up">
+    <div class="form-left">
+      <h2 class="form-heading">Tell me about<br>your project.</h2>
+
+      <div id="formWrap">
+        <form id="contactForm" action="https://formspree.io/f/maqvpgka" method="POST" novalidate>
+
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@studio.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="type">Project type</label>
+            <select id="type" name="project_type">
+              <option value="" disabled selected>Select a category</option>
+              <option>Editorial commission</option>
+              <option>Fine art print</option>
+              <option>Commercial / advertising</option>
+              <option>Documentary / long-form</option>
+              <option>Portrait session</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell me more</label>
+            <textarea id="message" name="message" placeholder="Describe the project, the feeling you're after, the timeline — anything that helps me understand what you're imagining." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
+          <p class="form-note">I aim to respond within 48 hours. For urgent enquiries, email directly.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <span class="form-success-icon">✦</span>
+          <h3>Message received.</h3>
+          <p>Thank you for reaching out. I'll be in touch within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-right">
+      <div class="detail-panel">
+        <div class="detail-block">
+          <div class="detail-block-title">What to expect</div>
+          <div class="detail-block-value">
+            After your message I'll review the brief and come back with questions or a proposal — usually within two working days. Complex projects may take a little longer.
+          </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-block">
+          <div class="detail-block-title">Commissions</div>
+          <div class="detail-block-value">
+            Editorial, commercial and fine-art commissions are welcome. I work with a limited number of projects each year to ensure the attention each deserves.
+          </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-block">
+          <div class="detail-block-title">Prints</div>
+          <div class="detail-block-value">
+            Archival pigment prints are available in limited editions. Each print is produced at a specialist lab in London and hand-signed.
+          </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-block">
+          <div class="detail-block-title">Social</div>
+          <div class="detail-block-value">
+            <a href="https://instagram.com" target="_blank" rel="noopener">@elaravoss on Instagram</a><br>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo">Elara Voss</a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Elara Voss — All rights reserved</p>
+    <a href="https://www.madebydhoop.co.uk" target="_blank" rel="noopener noreferrer" class="footer-dhoop">Website by Dhoop</a>
+  </div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, input, textarea, select').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+});
+
+const hamburger = document.getElementById('hamburger');
+const overlay   = document.getElementById('mobileOverlay');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  overlay.classList.toggle('open');
+  document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+});
+overlay.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (href && !href.startsWith('#') && !href.startsWith('mailto') && !href.startsWith('http') && !link.hasAttribute('target')) {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.body.classList.add('leaving');
+      setTimeout(() => { window.location.href = href; }, 350);
+    });
+  }
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+/* Formspree AJAX */
+const form       = document.getElementById('contactForm');
+const submitBtn  = document.getElementById('submitBtn');
+const formSuccess = document.getElementById('formSuccess');
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      form.style.display = 'none';
+      formSuccess.classList.add('show');
+    } else {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+      alert('Something went wrong. Please try emailing directly.');
+    }
+  } catch {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message';
+    alert('Connection error. Please try emailing directly.');
+  }
+});
+</script>
+</body>
+</html>
